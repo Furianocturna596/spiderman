@@ -1,0 +1,180 @@
+/* Contenedor Principal */
+
+
+/* --- ESTO FUERZA LA FILA --- */
+
+.multiverse-glide {
+    position: relative;
+    width: 100%;
+    visibility: visible !important;
+    display: block !important;
+}
+
+.multiverse-glide .glide__track {
+    overflow: hidden !important;
+    /* Esconde lo que sobra */
+    width: 100%;
+}
+
+.multiverse-glide .glide__slides {
+    display: flex !important;
+    /* FUERZA HORIZONTAL */
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    /* EVITA QUE SE BAJEN */
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    list-style: none;
+    backface-visibility: hidden;
+}
+
+
+/* Tamaño de cada slide */
+
+.multiverse-glide .glide__slide {
+    width: 100%;
+    /* Glide calculará el ancho real por JS */
+    flex-shrink: 0;
+    /* No permite que se encojan */
+    white-space: normal;
+}
+
+
+/* --- Ajuste de las imágenes para que no rompan el layout --- */
+
+.img-frame img {
+    width: 100%;
+    height: 300px;
+    /* Altura controlada */
+    object-fit: cover;
+}
+
+
+/* --- CLASES ÚNICAS POR SLIDE --- */
+
+
+/* 1. Classic Comic (Cian e inclinación) */
+
+.style-classic-comic .img-frame {
+    border: 8px solid #fff;
+    transform: rotate(-3deg);
+    box-shadow: 15px 15px 0 #00f2ff;
+}
+
+.tag-cyan {
+    background: #00f2ff;
+    transform: rotate(2deg) translateY(-20px);
+}
+
+
+/* 2. Modern Vibe (Magenta y sombras duras) */
+
+.style-modern-vibe .img-frame {
+    border: 8px solid #fff;
+    transform: rotate(2deg);
+    box-shadow: -15px 15px 0 #ff0055;
+}
+
+.tag-magenta {
+    background: #ff0055;
+    color: #fff;
+    transform: rotate(-2deg) translateY(-20px);
+}
+
+
+/* 3. Open World (Amarillo y offset) */
+
+.style-open-world .img-frame {
+    border: 8px solid #fff;
+    box-shadow: 0 15px 0 #fff200;
+}
+
+.tag-yellow {
+    background: #fff200;
+    transform: scale(1.1) translateY(-30px);
+}
+
+
+/* Estilos comunes de los elementos internos */
+
+.slide-wrapper {
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.img-frame img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.info-tag {
+    padding: 20px;
+    border: 4px solid #000;
+    position: relative;
+    z-index: 5;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.badge {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    text-decoration: underline;
+}
+
+.info-tag h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+
+/* --- CONTROLES ARCADE --- */
+
+.multiverse-controls {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.ctrl-btn {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border: 4px solid #000;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 6px 6px 0 #ff0055;
+    transition: 0.1s;
+}
+
+.ctrl-btn::before {
+    content: "▲";
+    display: block;
+    transform: rotate(-90deg);
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.next::before {
+    transform: rotate(90deg);
+}
+
+.ctrl-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+
+/* Efecto para el slide ACTIVO */
+
+.glide__slide--active {
+    transform: scale(1.05);
+    z-index: 100;
+}

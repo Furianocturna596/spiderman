@@ -1,0 +1,125 @@
+/* --- RESET DE VISIBILIDAD --- */
+
+.sp-main-contact-wrapper {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 999 !important;
+    /* Por encima de TODO */
+    padding: 100px 20px;
+    background: #080808;
+    /* Fondo muy oscuro para contraste */
+    min-height: 700px;
+    justify-content: center;
+    align-items: center;
+}
+
+.sp-unique-card-spider {
+    /* FORZAMOS EL BLANCO */
+    background-color: #ffffff !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    border: 8px solid #000000 !important;
+    transform: rotate(-1deg);
+    box-shadow: 15px 15px 0px #ff0055, -10px -10px 0px #00f2ff, 25px 25px 0px #000;
+}
+
+
+/* FORZAMOS COLOR NEGRO EN TEXTOS */
+
+.sp-headline-text {
+    font-family: 'Bangers', cursive !important;
+    color: #000000 !important;
+    font-size: 4rem !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+.sp-sub-headline {
+    color: #000000 !important;
+    font-weight: 900 !important;
+    display: block !important;
+    margin-bottom: 30px !important;
+}
+
+
+/* FORZAMOS VISIBILIDAD DE INPUTS */
+
+.sp-field {
+    background: #eeeeee !important;
+    border-bottom: 4px solid #000 !important;
+    color: #000 !important;
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 15px !important;
+    padding: 15px !important;
+}
+
+.sp-btn-send-glitch {
+    background: #000000 !important;
+    color: #ffffff !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* --- FOOTER (Multiverse Credits) --- */
+
+.footer {
+    background: black;
+    color: white;
+    padding: 60px 20px;
+    border-top: 5px dashed var(--spider-cyan);
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-legal p {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    color: var(--spider-yellow);
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--spider-fucsia);
+    text-shadow: 2px 2px 0px black;
+}
+
+.footer-agency {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.5;
+    margin-top: 20px;
+}

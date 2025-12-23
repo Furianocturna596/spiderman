@@ -1,0 +1,460 @@
+/* --- Variables y Base --- */
+
+:root {
+    --spider-fucsia: #ff0055;
+    --spider-cyan: #00f2ff;
+    --spider-yellow: #fff200;
+    --bg-dark: #080808;
+    --comic-font: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+
+/* --- Contenedor Header (Cambiado a DIV) --- */
+
+.header.spiderverse-bg {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: block;
+    background: url('2.jpg') no-repeat center center/cover;
+    overflow: hidden;
+    padding-top: 60px;
+    box-sizing: border-box;
+}
+
+
+/* --- Navegación Inclinada --- */
+
+.nav-spider {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%) skewX(-10deg);
+    width: 90%;
+    max-width: 1100px;
+    background: white;
+    z-index: 1000;
+    padding: 10px 40px;
+    box-shadow: 8px 8px 0px var(--spider-fucsia);
+    border: 3px solid black;
+}
+
+.menu-spider {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    justify-content: center;
+    transform: skewX(10deg);
+    /* Enderezar texto */
+    margin: 0;
+    padding: 0;
+}
+
+.menu-spider a {
+    color: black;
+    font-weight: 900;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu-spider a:hover {
+    color: var(--spider-fucsia);
+    text-shadow: 2px 2px var(--spider-cyan);
+}
+
+
+/* --- CONTENEDOR HERO --- */
+
+.hero-sp-container {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-top: 100px;
+    background: transparent;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-sp-content {
+    width: 100%;
+    position: relative;
+}
+
+
+/* --- TÍTULO CON GLITCH --- */
+
+.hero-sp-main-title {
+    font-family: 'Bangers', cursive !important;
+    color: #FFFFFF !important;
+    font-size: clamp(3rem, 10vw, 110px) !important;
+    margin: 0 !important;
+    position: relative;
+    display: inline-block;
+    text-transform: uppercase;
+    /* Sombras estáticas de apoyo */
+    text-shadow: 3px 0px 0px #ff0055, -3px 0px 0px #00f2ff;
+    animation: sp-shake 3s infinite;
+}
+
+
+/* Capas de Glitch que se mueven */
+
+.hero-sp-main-title::before,
+.hero-sp-main-title::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.hero-sp-main-title::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff0055;
+    clip: rect(44px, 450px, 56px, 0);
+    /* Corte de línea */
+    animation: sp-glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.hero-sp-main-title::after {
+    left: -2px;
+    text-shadow: -2px 0 #00f2ff, 2px 2px #ff0055;
+    clip: rect(100px, 450px, 120px, 0);
+    /* Otro corte de línea */
+    animation: sp-glitch-anim 3s infinite linear alternate-reverse;
+}
+
+
+/* --- DESCRIPCIÓN --- */
+
+.hero-sp-description {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    padding: 15px 25px !important;
+    max-width: 500px !important;
+    margin: 30px auto !important;
+    border: 3px solid #000 !important;
+    transform: rotate(-2deg);
+    box-shadow: 8px 8px 0px #ff0055;
+    font-weight: bold;
+}
+
+
+/* --- IMAGEN --- */
+
+.hero-sp-character-img {
+    max-width: 80% !important;
+    height: auto;
+    filter: drop-shadow(8px 0px 0px #ff0055) drop-shadow(-8px 0px 0px #00f2ff);
+    animation: sp-float 4s ease-in-out infinite;
+}
+
+
+/* --- CONTENEDOR PRINCIPAL --- */
+
+.hero-sp-img-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-top: 50px;
+    height: 500px;
+    width: 100%;
+    perspective: 1000px;
+    /* Da efecto 3D a la rotación */
+}
+
+.hero-sp-img-item {
+    position: absolute;
+    width: 280px;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-sp-character-img {
+    width: 100%;
+    height: auto;
+    border: 5px solid #000;
+    border-radius: 20px;
+    box-shadow: 10px 10px 0px #ff0055;
+}
+
+
+/* --- DEFINICIÓN DE ANIMACIÓN --- */
+
+
+/* Imagen 1: Empieza en centro -> Derecha -> Izquierda */
+
+.pos-1 {
+    animation: rotate-pos-1 12s infinite;
+}
+
+
+/* Imagen 2: Empieza en derecha -> Izquierda -> Centro */
+
+.pos-2 {
+    animation: rotate-pos-2 12s infinite;
+}
+
+
+/* Imagen 3: Empieza en izquierda -> Centro -> Derecha */
+
+.pos-3 {
+    animation: rotate-pos-3 12s infinite;
+}
+
+@keyframes rotate-pos-1 {
+    0%,
+    30% {
+        transform: translateX(0) scale(1.1);
+        z-index: 10;
+        filter: brightness(1);
+    }
+    33%,
+    63% {
+        transform: translateX(200px) scale(0.8) rotate(10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+    66%,
+    96% {
+        transform: translateX(-200px) scale(0.8) rotate(-10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+    100% {
+        transform: translateX(0) scale(1.1);
+        z-index: 10;
+        filter: brightness(1);
+    }
+}
+
+@keyframes rotate-pos-2 {
+    0%,
+    30% {
+        transform: translateX(200px) scale(0.8) rotate(10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+    33%,
+    63% {
+        transform: translateX(-200px) scale(0.8) rotate(-10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+    66%,
+    96% {
+        transform: translateX(0) scale(1.1);
+        z-index: 10;
+        filter: brightness(1);
+    }
+    100% {
+        transform: translateX(200px) scale(0.8) rotate(10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+}
+
+@keyframes rotate-pos-3 {
+    0%,
+    30% {
+        transform: translateX(-200px) scale(0.8) rotate(-10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+    33%,
+    63% {
+        transform: translateX(0) scale(1.1);
+        z-index: 10;
+        filter: brightness(1);
+    }
+    66%,
+    96% {
+        transform: translateX(200px) scale(0.8) rotate(10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+    100% {
+        transform: translateX(-200px) scale(0.8) rotate(-10deg);
+        z-index: 5;
+        filter: brightness(0.5);
+    }
+}
+
+
+/* Pausar al pasar el mouse para que el usuario pueda ver una foto fija */
+
+.hero-sp-img-wrapper:hover .hero-sp-img-item {
+    animation-play-state: paused;
+}
+
+
+/* --- ANIMACIONES (Keyframes) --- */
+
+
+/* Movimiento de vibración del texto */
+
+@keyframes sp-shake {
+    0% {
+        transform: translate(0);
+    }
+    1% {
+        transform: translate(-2px, 1px);
+    }
+    2% {
+        transform: translate(2px, -1px);
+    }
+    3% {
+        transform: translate(-2px, -1px);
+    }
+    4% {
+        transform: translate(2px, 1px);
+    }
+    5% {
+        transform: translate(0);
+    }
+    100% {
+        transform: translate(0);
+    }
+}
+
+
+/* Efecto de líneas que cortan el texto (Glitch clásico) */
+
+@keyframes sp-glitch-anim {
+    0% {
+        clip: rect(31px, 9999px, 94px, 0);
+    }
+    20% {
+        clip: rect(62px, 9999px, 42px, 0);
+    }
+    40% {
+        clip: rect(16px, 9999px, 78px, 0);
+    }
+    60% {
+        clip: rect(87px, 9999px, 12px, 0);
+    }
+    80% {
+        clip: rect(53px, 9999px, 65px, 0);
+    }
+    100% {
+        clip: rect(24px, 9999px, 81px, 0);
+    }
+}
+
+@keyframes sp-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+/* --- Responsive Design --- */
+
+
+/* --- RESPONSIVE TABLET --- */
+
+@media (max-width: 768px) {
+    .nav-spider {
+        top: 20px;
+        padding: 8px 20px;
+        width: 95%;
+        /* Un poco más ancho en tablet */
+    }
+    .menu-spider {
+        gap: 15px;
+    }
+    .hero-sp-description {
+        max-width: 90% !important;
+        font-size: 0.9rem !important;
+        margin: 20px auto !important;
+    }
+}
+
+
+/* --- RESPONSIVE MÓVIL --- */
+
+@media (max-width: 480px) {
+    .hero-sp-main-title {
+        font-size: clamp(2.5rem, 15vw, 60px) !important;
+        line-height: 1 !important;
+    }
+    .hero-sp-character-img {
+        max-width: 100% !important;
+        /* Aplicamos la animación de brillo aquí */
+        animation: sp-glow-pulse 3s infinite ease-in-out;
+    }
+    /* Ajuste de botones para móvil */
+    .cta-spider-group {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .btn-spider,
+    .btn-spider-outline {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* --- ANIMACIÓN DE BRILLO (CORREGIDA) --- */
+
+@keyframes sp-glow-pulse {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px var(--spider-cyan));
+    }
+    50% {
+        transform: scale(1.02);
+        filter: drop-shadow(0 0 20px var(--spider-cyan)) drop-shadow(0 0 10px var(--spider-fucsia));
+    }
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px var(--spider-cyan));
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-sp-img-item {
+        width: 180px;
+    }
+    @keyframes rotate-pos-1 {
+        0%,
+        30% {
+            transform: translateX(0) scale(1.1);
+        }
+        33%,
+        63% {
+            transform: translateX(80px) scale(0.7);
+        }
+        66%,
+        96% {
+            transform: translateX(-80px) scale(0.7);
+        }
+        100% {
+            transform: translateX(0) scale(1.1);
+        }
+    }
+    /* Repetir lógica reducida para pos-2 y pos-3 si es necesario */
+}
+
+
+/* --- CARRUSEL DE PERSONAJES --- */

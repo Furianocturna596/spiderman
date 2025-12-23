@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Man 2 | Marvel & Apple Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glidejs/3.4.1/css/glide.core.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="personajes.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="carrusel.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="footer.css">
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="header spiderverse-bg">
+            <nav class="nav-spider">
+                <div class="nav-content">
+                    <ul class="menu-spider">
+                        <li><a href="#inicio">INICIO</a></li>
+                        <li><a href="#personajes">PERSONAJES</a></li>
+                        <li><a href="#jugabilidad">JUGABILIDAD</a></li>
+                        <li><a href="#carrusel">CARRUSEL</a></li>
+                        <li><a href="#contact">CONTACTO</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div id="inicio" class="hero-sp-container">
+                <div class="hero-sp-content">
+                    <h1 class="hero-sp-main-title" data-text="SPIDER-MAN 2">SPIDER-MAN 2</h1>
+
+                    <p class="hero-sp-description">
+                        ¡Cruza el Multiverso! Únete a Peter y Miles en una batalla que rompe las realidades.
+                    </p>
+
+                    <div class="hero-sp-img-wrapper">
+                        <div class="hero-sp-img-item pos-1">
+                            <img src="img/spiderman.jpeg" class="hero-sp-character-img" alt="Peter Parker">
+                        </div>
+
+                        <div class="hero-sp-img-item pos-2">
+                            <img src="img/gamepay.jpg" class="hero-sp-character-img" alt="Miles Morales">
+                        </div>
+
+                        <div class="hero-sp-img-item pos-3">
+                            <img src="img/uuuu.jpg" class="hero-sp-character-img" alt="Venom">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="personajes" class="char-sp-main-container">
+            <div class="char-sp-card char-sp-peter">
+                <div class="char-sp-bento-content">
+                    <div class="char-sp-text-block">
+                        <span class="char-sp-sub-title">Peter Parker</span>
+                        <h2 class="char-sp-headline">El Spider-Man Original.</h2>
+                        <p class="char-sp-description">Usa sus nuevas habilidades de simbionte para proteger a sus seres queridos.</p>
+                    </div>
+                    <div class="char-sp-img-box">
+                        <img src="img/marvels-spider-man--13276.jpeg" class="char-sp-cutout" alt="Peter Parker">
+                    </div>
+                </div>
+            </div>
+
+            <div class="char-sp-card char-sp-miles">
+                <div class="char-sp-bento-content">
+                    <div class="char-sp-text-block">
+                        <span class="char-sp-sub-title">Miles Morales</span>
+                        <h2 class="char-sp-headline">Poder Evolucionado.</h2>
+                        <p class="char-sp-description">Con ráfagas de veneno bioeléctrico y camuflaje, Miles redefine ser un héroe.</p>
+                    </div>
+                    <div class="char-sp-img-box">
+                        <img src="img/wp12995302.jpg" class="char-sp-cutout" alt="Miles Morales">
+                    </div>
+                </div>
+            </div>
+
+            <div class="char-sp-card char-sp-venom">
+                <div class="char-sp-bento-content">
+                    <div class="char-sp-text-block">
+                        <span class="char-sp-sub-title">Venom</span>
+                        <h2 class="char-sp-headline">El Huésped Perfecto.</h2>
+                        <p class="char-sp-description">Un poder extraterrestre incontrolable que busca destruir el mundo arácnido.</p>
+                    </div>
+                    <div class="char-sp-img-box">
+                        <img src="img/venom.jpg" class="char-sp-cutout char-sp-symbiote" alt="Venom">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="jugabilidad" class="section-jugabilidad">
+            <div class="container-mapa" id="map">
+                <div class="overlay-info">
+                    <h2 id="titulolugar">Nueva York Expandida</h2>
+                    <p id="parrafolugar">Explora Brooklyn y Queens con las nuevas alas arácnidas.</p>
+                    <button id="volverMapa" class="btn-secondary" style="display: none;">Volver al mapa</button>
+                </div>
+
+                <div class="interact-icons">
+                    <div class="zoomIcon"></div>
+                    <div class="zoomIcon"></div>
+                    <div class="zoomIcon"></div>
+                </div>
+
+                <div class="map-wrapper">
+                    <img id="worldMap" src="img/mecanica.jpg" alt="Mapa del juego">
+                    <img id="imagenlugar" src="img/edificio-3.jpg" class="img-zoom-result" alt="">
+                </div>
+            </div>
+        </section>
+
+        <div class="multiverse-slider-container">
+            <div class="slider-header">
+                <h2 class="glitch-title" data-text="REGISTROS ARÁCNIDOS">REGISTROS ARÁCNIDOS</h2>
+            </div>
+
+            <div class="glide multiverse-glide">
+                <div class="glide__track" data-glide-el="track">
+                    <ul class="glide__slides">
+
+                        <li class="glide__slide style-classic-comic">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/spiderman-ps1.jpg" alt="PS1">
+                                </div>
+                                <div class="info-tag tag-cyan">
+                                    <span class="badge">EARTH-616</span>
+                                    <h3>THE BEGINNING</h3>
+                                    <p>Donde los polígonos se volvieron leyenda.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="glide__slide style-modern-vibe">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/spiderman-the-movie.jpg" alt="Movie">
+                                </div>
+                                <div class="info-tag tag-magenta">
+                                    <span class="badge">EARTH-96283</span>
+                                    <h3>CINEMATIC ERA</h3>
+                                    <p>El salto a la pantalla grande con Sam Raimi.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="glide__slide style-open-world">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/spiderman-2.jpg" alt="PS2">
+                                </div>
+                                <div class="info-tag tag-yellow">
+                                    <span class="badge">EARTH-1048</span>
+                                    <h3>OPEN WORLD</h3>
+                                    <p>Libertad total en los cielos de Manhattan.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="glide__slide style-open-world">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/spiderman-web-of-shadows.jpg" alt="PS2">
+                                </div>
+                                <div class="info-tag tag-magenta">
+                                    <span class="badge">SHADOWS</span>
+                                    <h3>spiderman web of shadows</h3>
+                                    <p>Toma decisiones si eres bueno o malo</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="glide__slide style-open-world">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/theamazonn.jpg" alt="PS2">
+                                </div>
+                                <div class="info-tag tag-yellow">
+                                    <span class="badge">AMAZING</span>
+                                    <h3>The amazing spiderman</h3>
+                                    <p>El verdadero comienzo de la saga de Spider-Man.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="glide__slide style-open-world">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/the-amazing-spiderman-2.jpg" alt="PS2">
+                                </div>
+                                <div class="info-tag tag-yellow">
+                                    <span class="badge">AMAZING</span>
+                                    <h3>The amazing spiderman 2</h3>
+                                    <p>Pelicula de Spider-Man 2.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="glide__slide style-open-world">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/spiderman-marvel.jpg" alt="PS2">
+                                </div>
+                                <div class="info-tag tag-cyan">
+                                    <span class="badge">Ps4</span>
+                                    <h3>Marvel Spider-man</h3>
+                                    <p>Video juego del 2018</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="glide__slide style-open-world">
+                            <div class="slide-wrapper">
+                                <div class="img-frame">
+                                    <img src="img/marvels-spiderman-2-ps5.jpg" alt="PS2">
+                                </div>
+                                <div class="info-tag tag-magenta">
+                                    <span class="badge">PS5</span>
+                                    <h3>Marvel Spider-man 2</h3>
+                                    <p>Juego que revoluciona el universo de Spider-Man en los video juegos.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <div class="multiverse-controls" data-glide-el="controls">
+                    <button class="ctrl-btn prev" data-glide-dir="<"><span></span></button>
+                    <button class="ctrl-btn next" data-glide-dir=">"><span></span></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="sp-main-contact-wrapper">
+            <div class="sp-unique-card-spider">
+                <div class="sp-bugle-banner">
+                    <span class="sp-label-top">EXCLUSIVE REPORT</span>
+                    <h2 class="sp-headline-text">¿TIENES DUDAS?</h2>
+                    <div class="sp-divider-ink"></div>
+                    <p class="sp-sub-headline">ENVÍA TU PRIMICIA AL DAILY BUGLE</p>
+                </div>
+
+                <form id="sp-multiverse-form">
+                    <div class="sp-input-box">
+                        <input type="text" name="name" class="sp-field" placeholder="NOMBRE DEL REPORTERO" required>
+                    </div>
+                    <div class="sp-input-box">
+                        <input type="email" name="email" class="sp-field" placeholder="CORREO@UNIVERSO.COM" required>
+                    </div>
+                    <div class="sp-input-box">
+                        <textarea name="message" class="sp-field sp-area" placeholder="ESCRIBE TU MENSAJE AQUÍ..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="sp-btn-send-glitch">
+                <span class="sp-btn-content">ENVIAR MENSAJE</span>
+                <span class="sp-btn-hover-effect">¡AHORA!</span>
+            </button>
+                </form>
+
+                <div class="sp-bugle-seal">APPROVED BY JJJ</div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-legal">
+                    <p>Copyright © 2025 Kevin Ochoa. Todos los derechos reservados.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacidad</a>
+                        <a href="#">Términos</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+                <p class="footer-agency">Esta web pertenece a Kevin David Ochoa Correa Management S.L.U.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="imagen.js"></script>
+    <script src="cambio.js"></script>
+    <script src="algo.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/glidejs/3.4.1/glide.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("El hero está cargado");
+            document.querySelector('.hero-sp-container').style.opacity = "1";
+        });
+    </script>
+</body>
+
+</html>
